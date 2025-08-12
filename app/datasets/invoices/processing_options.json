@@ -1,0 +1,6 @@
+{
+  "include_ocr": true,
+  "include_images": true,
+  "enable_evaluation": true,
+  "max_pages_per_chunk": 10
+}
