@@ -723,3 +723,43 @@ git clone https://github.com/Azure-Samples/ARGUS.git && cd ARGUS && azd up
 **⭐ Star this repo if ARGUS helps your document processing needs!**
 
 </div>
+
+## Minimal realtime extraction service
+
+The `app/` folder provides a lightweight FastAPI application that performs OCR
+with Azure Document Intelligence and schema‑driven GPT extraction. It exposes
+two endpoints:
+
+- `GET /healthz` returns `200` for liveness probes.
+- `POST /extract` accepts a PDF/image upload and returns the extracted JSON
+  along with per‑step timings.
+
+### Running locally
+
+```bash
+docker-compose up --build
+```
+
+### Example request
+
+```bash
+curl -F "file=@sample-invoice.pdf" -F "dataset=invoices" \
+     http://localhost:8000/extract
+```
+
+### Environment variables
+
+| name | description |
+|---|---|
+| `DOCUMENT_INTELLIGENCE_ENDPOINT` | Azure Document Intelligence endpoint |
+| `DOCUMENT_INTELLIGENCE_KEY` | key or leave empty for managed identity |
+| `OPENAI_PROVIDER` | `openai` or `azure` |
+| `OPENAI_ENDPOINT` | Azure OpenAI endpoint when provider is `azure` |
+| `OPENAI_API_KEY` | API key for the chosen provider |
+| `MODEL_EXTRACTION` | model for primary extraction (default `gpt-4o`) |
+| `MODEL_EVALUATION` | optional model for evaluation pass |
+| `MAX_PAGES_PER_CHUNK` | pages per LLM request (default `10`) |
+
+Datasets can be customized by adding folders under `app/datasets` containing a
+`system_prompt.txt`, `output_schema.json` and optional
+`processing_options.json`.

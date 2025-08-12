@@ -1,0 +1,8 @@
+You are extracting invoice data as JSON that must match the given schema exactly.
+Rules:
+
+Use the exact property names from the schema.
+Do not add properties not in the schema.
+If a field is missing on the document, set it to null.
+Keep dates and numbers as printed on the invoice (no reformatting, no rounding).
+For the tax breakdown, fill index 0 before 1 and 2. The first rate on the document maps to *_0, the second to *_1, etc.

@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sender_company_name": { "type": "string" },
+    "sender_tax_id": { "type": "string" },
+    "sender_street": { "type": "string" },
+    "sender_house_number": { "type": "string" },
+    "sender_postal_code": { "type": "string" },
+    "sender_city": { "type": "string" },
+    "total_net_amount": { "type": "string" },
+    "total_tax_amount": { "type": "string" },
+    "total_gross_amount": { "type": "string" },
+    "currency": { "type": "string" },
+    "customer_reference": { "type": "string" },
+    "invoice_date": { "type": "string" },
+    "invoice_number": { "type": "string" },
+    "esr_reference": { "type": "string" },
+    "payment_due_date": { "type": "string" },
+    "tax_rate_0": { "type": "string" },
+    "tax_rate_1": { "type": "string" },
+    "tax_rate_2": { "type": "string" },
+    "net_amount_tax_rate_0": { "type": "string" },
+    "net_amount_tax_rate_1": { "type": "string" },
+    "net_amount_tax_rate_2": { "type": "string" },
+    "tax_amount_tax_rate_0": { "type": "string" },
+    "tax_amount_tax_rate_1": { "type": "string" },
+    "tax_amount_tax_rate_2": { "type": "string" },
+    "gross_amount_tax_rate_0": { "type": "string" },
+    "gross_amount_tax_rate_1": { "type": "string" },
+    "gross_amount_tax_rate_2": { "type": "string" }
+  }
+}
